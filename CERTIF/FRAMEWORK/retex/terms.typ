@@ -1,4 +1,4 @@
-// Termes communs aux versions publique ET interne : le contenu des slides ne diffère jamais.
+// Termes communs à TOUTES les versions (externe, interne, full) : le contenu des slides ne diffère jamais.
 #let T = (
   mission_title: "Ma mission : centre de compétence",
   mission_sub: "Entité de service et centre de compétence : structurer et accélérer l'adoption de l'IA pour les métiers",

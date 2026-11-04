@@ -1,5 +1,6 @@
-# Fichiers PRIVÉS : ne jamais commiter (logos, noms internes, couverture et sommaire)
+# Fichiers PRIVÉS : ne jamais commiter (logos, couverture, sommaire, configurations interne et full)
 config_interne.typ
+config_full.typ
 front.typ
 assets/
 

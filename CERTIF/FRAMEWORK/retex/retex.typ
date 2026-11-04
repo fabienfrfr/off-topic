@@ -4,10 +4,12 @@
 //  Polices : Arial / Arial Black (repli automatique sur Liberation / DejaVu)
 // =====================================================================
 
-// ---------- Version : public (défaut) ou interne ----------
-//   typst compile retex.typ                              -> version publique
-//   typst compile --input version=interne retex.typ ...  -> version interne (si config_interne.typ est présent)
-#let VERSION = sys.inputs.at("version", default: "public")
+// ---------- Version : externe (défaut), interne ou full ----------
+//   typst compile retex.typ                              -> externe : aucun logo, sans couverture ni sommaire
+//   typst compile --input version=interne retex.typ ...  -> interne : un seul logo, avec couverture et sommaire
+//   typst compile --input version=full retex.typ ...     -> full    : tous les logos, avec couverture et sommaire
+// Les versions interne et full dépendent de fichiers privés (ignorés par git) ; le contenu des slides est identique.
+#let VERSION = sys.inputs.at("version", default: "externe")
 #import "terms.typ": T
 #import "config_" + VERSION + ".typ": LOGOS, front
 
