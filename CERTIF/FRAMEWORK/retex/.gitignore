@@ -4,5 +4,6 @@ config_full.typ
 front.typ
 assets/
 
-# PDF générés
+# PDF générés (sauf la version externe, destinée à être partagée)
 *.pdf
+!RETEX_IA_externe.pdf

@@ -435,7 +435,7 @@
   )
   #v(0.06in)
   #rect(width: 100%, height: 0.46in, fill: white, stroke: 0.8pt + TINT2, radius: 6pt, inset: (x: 9pt, y: 4pt), align(horizon,
-    text(size: 9pt)[*#text(fill: NAVY)[Inspirations.]* IDEF0 (entrées, sorties, contraintes, mécanismes) · bête à cornes (à qui, sur quoi, dans quel but : définition du besoin) · DoR / DoD implicites. *Fruit de mon expérience du cycle en V et des méthodes agiles : un gabarit qui unifie simplement les deux.*]))
+    text(size: 9pt)[*#text(fill: NAVY)[Inspirations.]* IDEF0 (entrées, sorties, contraintes, mécanismes) · bête à cornes (à qui, sur quoi, dans quel but : définition du besoin) · DoR / DoD implicites. *Fruit de mon expérience du cycle en V et des méthodes agiles : un gabarit qui unifie simplement les deux.* Puis mise en place d’un diagramme C4 et d’ADR pour itérer en agile.]))
 ]
 
 // =====================================================================
