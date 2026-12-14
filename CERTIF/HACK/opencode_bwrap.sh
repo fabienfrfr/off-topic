@@ -15,19 +15,29 @@ if ! command -v bwrap >/dev/null 2>&1; then
     apt update && apt install -y bubblewrap
 fi
 
-if ! command -v opencode >/dev/null 2>&1 && [ ! -f "$REAL_BIN" ]; then
-    echo "Error: opencode not found (neither 'opencode' nor '$REAL_BIN')." >&2
-    echo "Install it first (e.g. npm install -g @opencode/cli)." >&2
-    exit 1
+# 2. Install/update opencode itself on every run: the official installer is
+#    preferred (npm fallback if curl is missing). Whatever it produced becomes
+#    the binary the wrapper execs — no manual step needed before or after.
+echo "Installing/updating opencode..."
+INSTALLED_BIN=""
+if command -v curl >/dev/null 2>&1 && curl -fsSL https://opencode.ai/v2/install | bash; then
+    # The official installer drops the binary in ~/.opencode/bin (its PATH fixup
+    # only affects future shells, not this run).
+    INSTALLED_BIN="$HOME/.opencode/bin/opencode"
+elif command -v npm >/dev/null 2>&1 && npm install -g @opencode/cli; then
+    # npm puts the binary in its global bin, usually already on PATH.
+    INSTALLED_BIN="$(command -v opencode || true)"
 fi
 
-# 2. Move the real binary once (idempotent)
-if [ ! -f "$REAL_BIN" ]; then
-    CURRENT_BIN="$(command -v opencode)"
-    echo "Moving $CURRENT_BIN to $REAL_BIN ..."
-    mv "$CURRENT_BIN" "$REAL_BIN"
+# Refresh the real binary from whatever was just installed (replacing any
+# stale copy/symlink left behind by previous runs).
+if [ -n "$INSTALLED_BIN" ] && [ -x "$INSTALLED_BIN" ]; then
+    echo "Refreshing $REAL_BIN <- $(readlink -f "$INSTALLED_BIN") ..."
+    mv -f "$(readlink -f "$INSTALLED_BIN")" "$REAL_BIN"
 else
-    echo "$REAL_BIN already exists, leaving it as is."
+    echo "Error: opencode install/update failed (curl and npm both unusable)." >&2
+    echo "Install one of them first, then re-run this script." >&2
+    exit 1
 fi
 
 # 3. Detect if the binary (or its symlink target) lives outside /usr or /etc.
